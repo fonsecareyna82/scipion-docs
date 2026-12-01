@@ -852,6 +852,8 @@
       
         
       
+        
+      
     
     
       
@@ -1010,6 +1012,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../assistant/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI Assistant
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tags/" class="md-nav__link">
         
   
@@ -1152,6 +1175,15 @@
   <a href="#how-scipionweb-manages-queued-execution" class="md-nav__link">
     <span class="md-ellipsis">
       How ScipionWeb manages queued execution
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-it-up-automatically" class="md-nav__link">
+    <span class="md-ellipsis">
+      Set it up automatically
     </span>
   </a>
   
@@ -2937,6 +2969,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#set-it-up-automatically" class="md-nav__link">
+    <span class="md-ellipsis">
+      Set it up automatically
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#general-host-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       General host configuration
@@ -3224,6 +3265,31 @@
 <p class="admonition-title">Host settings affect protocol execution</p>
 <p>Changes in this section can affect new protocol runs immediately. Avoid editing queue commands, templates, or resource definitions while users are launching or validating workflows unless the change is intentional.</p>
 </div>
+<hr />
+<h2 id="set-it-up-automatically">Set it up automatically<a class="headerlink" href="#set-it-up-automatically" title="Permanent link">&para;</a></h2>
+<p>ScipionWeb can fill in this page from the scheduler installed on the server. It works with <strong>SLURM</strong>, <strong>PBS/Torque</strong> and <strong>SGE</strong>.</p>
+<ol>
+<li>Open <strong>Settings → Host</strong> and press <strong>Detect</strong> (top right of the <em>Cluster</em> card).</li>
+<li>ScipionWeb looks for the scheduler's commands (<code>sbatch</code>, <code>qsub</code>…) and reads its queues and their limits (cores, memory, GPUs, time).</li>
+<li>Choose the queues to offer to users and press <strong>Use this</strong>. The form is filled in with the scheduler's commands, a job script and one queue per partition. Each queue's memory, time and GPUs stay within that queue's limits.</li>
+<li>Review the result, then press <strong>Save</strong>. Nothing is saved before that.</li>
+</ol>
+<p>Then press <strong>Send a test job</strong>, choose a queue, and send it. It submits a tiny job with the form as it is (saved or not). You see it wait in the queue, run, and print the machine it ran on. If it fails, the error is shown. Closing the dialog cancels a job that is still waiting.</p>
+<div class="admonition note">
+<p class="admonition-title">What cannot be detected</p>
+<p>Settings that only your cluster knows still go in the job script by hand. Examples: an account to charge (<code>--account</code>), a QoS, or modules to load.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Clusters that start machines when a job comes (cloud)</p>
+<p>On a cloud cluster (for example SLURM on Azure CycleCloud), machines are off until a job needs them. Detection still works: what the machines have (cores, memory, GPUs) is read from the scheduler's configuration, and those queues show <em>machines start when a job comes</em>. If that configuration cannot be read, the queue says so and you check memory and GPUs by hand. The first job of a queue, including the test job, waits a few minutes while a machine starts.</p>
+</div>
+<p><strong>At installation.</strong> When <code>hosts.conf</code> has no queues set up yet, the installer does the same detection and writes the result. The previous file is kept as <code>hosts.conf.before-detect</code>.</p>
+<p><strong>In <code>scipionapi doctor</code>.</strong> The <em>Queues</em> line warns when:</p>
+<ul>
+<li>a scheduler is installed but not set up;</li>
+<li>a configured queue no longer exists in the scheduler;</li>
+<li>queues are configured but the server has no scheduler commands.</li>
+</ul>
 <hr />
 <h2 id="general-host-configuration">General host configuration<a class="headerlink" href="#general-host-configuration" title="Permanent link">&para;</a></h2>
 <p>The general section defines the identity and basic behavior of the execution host.</p>
