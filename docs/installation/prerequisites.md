@@ -20,7 +20,7 @@ Ubuntu and Debian are the most straightforward environments for the documented c
 A normal ScipionWeb deployment requires:
 
 - **Linux**
-- **Conda** (Miniconda or Anaconda)
+- **Conda**: Miniforge recommended (the guided installer can install it for you)
 - **PostgreSQL**
 - **Valkey**
 - **sudo privileges** for the common local PostgreSQL bootstrap path
@@ -62,16 +62,30 @@ conda --version
 
 If that prints a version number, continue to PostgreSQL.
 
-### Install Miniconda
+### Install Miniforge
+
+[Miniforge](https://github.com/conda-forge/miniforge) is conda with the community `conda-forge` channel only.
+It needs no acceptance of Anaconda's terms of service, whose default channels are not free for larger
+organisations. ScipionWeb and its plugins work the same with it.
+
+The easiest way: let the guided installer do it. When it finds no conda it offers to install Miniforge beside
+the installation (for example `/data/scipionweb/miniforge3` for `--install-dir /data/scipionweb/scipionweb`):
 
 ```bash
-mkdir -p ~/Downloads
-cd ~/Downloads
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash Miniconda3-latest-Linux-x86_64.sh
+./install.sh --install-dir /data/scipionweb/scipionweb --install-miniforge
 ```
 
-Follow the installer prompts, then restart your terminal or run:
+`--install-miniforge` installs it without asking (needed with `--non-interactive`), `--conda-dir PATH`
+chooses another place, and `--no-install-miniforge` never installs it.
+
+To install it yourself:
+
+```bash
+curl -fsSL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+bash Miniforge3.sh -b -p "$HOME/miniforge3"
+```
+
+Then restart your terminal or run:
 
 ```bash
 conda init bash
@@ -86,14 +100,15 @@ conda --version
 
 ### If `conda` is not on PATH
 
-For a standard Miniconda location:
+For a standard Miniforge location:
 
 ```bash
-export PATH="$HOME/miniconda3/bin:$PATH"
+export PATH="$HOME/miniforge3/bin:$PATH"
 conda --version
 ```
 
-For Anaconda, adjust the path accordingly.
+For Miniconda or Anaconda, adjust the path accordingly. Once ScipionWeb is installed, `scipionapi` finds its
+own conda even if conda is not on your `PATH`: the installer keeps it in the installation's settings.
 
 The guided installer also accepts an explicit Conda executable:
 
@@ -303,7 +318,7 @@ Then confirm with the installer itself:
 Try the actual Conda path or set `SCIPIONAPI_CONDA_EXE`:
 
 ```bash
-export SCIPIONAPI_CONDA_EXE="$HOME/miniconda3/bin/conda"
+export SCIPIONAPI_CONDA_EXE="$HOME/miniforge3/bin/conda"
 ./install.sh --check-only
 ```
 

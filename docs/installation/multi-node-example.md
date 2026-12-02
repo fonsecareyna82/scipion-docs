@@ -79,7 +79,7 @@ touch ~/test-from-gpu-01   # then, on the master: ls ~/test-from-gpu-01
 
 ## Step 1 — Install ScipionWeb on the master
 
-On `scipion-master`, as `scipion`. Install Conda in the home (`~/miniconda3`), so that it is on the shared disk too.
+On `scipion-master`, as `scipion`. Install Conda in the home (`~/miniforge3`, or let the installer do it with `--install-miniforge`), so that it is on the shared disk too.
 
 ```bash
 wget https://scipion.cnb.csic.es/downloads/scipion/scipionWeb/install.sh

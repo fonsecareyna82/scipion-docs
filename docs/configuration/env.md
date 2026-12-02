@@ -181,7 +181,7 @@ For the normal integrated configuration, `API_MOUNT_PATH` and `WEB_API_BASE_URL`
 Provisioning can persist Conda information such as:
 
 ```dotenv
-CONDA_EXE=/home/user/miniconda3/bin/conda
+CONDA_EXE=/home/user/miniforge3/bin/conda
 CONDA_ACTIVATION_CMD=...
 ```
 
