@@ -62,23 +62,29 @@ conda --version
 
 If that prints a version number, continue to PostgreSQL.
 
-### Install Miniforge
+### Conda: ScipionWeb's own Miniforge
 
 [Miniforge](https://github.com/conda-forge/miniforge) is conda with the community `conda-forge` channel only.
 It needs no acceptance of Anaconda's terms of service, whose default channels are not free for larger
-organisations. ScipionWeb and its plugins work the same with it.
+organisations.
 
-The easiest way: let the guided installer do it. When it finds no conda it offers to install Miniforge beside
-the installation (for example `/data/scipionweb/miniforge3` for `--install-dir /data/scipionweb/scipionweb`):
+**The guided installer always installs ScipionWeb's own Miniforge**, beside the installation and named after
+it (for example `/data/scipionweb/scipionweb-miniforge3` for `--install-dir /data/scipionweb/scipionweb`),
+**even if the machine already has another conda**. The plugins create conda environments with fixed names
+(`relion-5.0`, `cryolo-1.9.9`, `xmipp_DLTK_v1.0`...): in a conda shared with a classic Scipion, installing or
+uninstalling them from ScipionWeb would replace or remove that Scipion's environments. With its own Miniforge,
+nothing is shared. If it is already there (reinstalling), it is reused.
 
 ```bash
-./install.sh --install-dir /data/scipionweb/scipionweb --install-miniforge
+./install.sh --install-dir /data/scipionweb/scipionweb
 ```
 
-`--install-miniforge` installs it without asking (needed with `--non-interactive`), `--conda-dir PATH`
-chooses another place, and `--no-install-miniforge` never installs it.
+- `--conda-dir PATH` puts ScipionWeb's Miniforge somewhere else.
+- `--conda-exe PATH` (or `SCIPIONAPI_CONDA_EXE`) uses another conda **on purpose**, sharing it.
+- `--no-install-miniforge` never installs it; a conda must then be given with `--conda-exe`.
 
-To install it yourself:
+So you do not need to install conda yourself. To install a Miniforge by hand anyway (then give it to the
+installer with `--conda-exe`):
 
 ```bash
 curl -fsSL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
