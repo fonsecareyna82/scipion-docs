@@ -63,7 +63,7 @@ Nodes listening to the same queue share the work. A node with its own queue (for
     Every node must see, at **exactly the same paths** as the main node:
 
     - the installation folder (by default `~/scipionweb`, with its `scipion_home`: settings, Scipion's software and plugins, projects, logs);
-    - the Conda environment of ScipionWeb (by default under `~/miniconda3`);
+    - the Conda environment of ScipionWeb (for example under `~/miniforge3`);
     - the data your users import (microscope folders, data disks…).
 
     The usual way is an NFS home (or an NFS disk mounted at the same path) on every machine. ScipionWeb stores absolute paths: a node that sees a folder under another path cannot use it.

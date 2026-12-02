@@ -70,7 +70,7 @@ Identify the paths used by your deployment.
 ### Example Conda environment
 
 ```text
-/home/youruser/miniconda3/envs/scipion4Web
+/home/youruser/miniforge3/envs/scipion4Web
 ```
 
 !!! tip "Use absolute paths only"
@@ -99,7 +99,7 @@ Type=simple
 User=youruser
 WorkingDirectory=/opt/scipionweb/ScipionAPI-1.0.0
 Environment=SCIPION_HOME=/opt/scipionweb/scipion_home
-ExecStart=/home/youruser/miniconda3/envs/scipion4Web/bin/uvicorn app.backend.main:app --host 0.0.0.0 --port 8080
+ExecStart=/home/youruser/miniforge3/envs/scipion4Web/bin/uvicorn app.backend.main:app --host 0.0.0.0 --port 8080
 Restart=always
 RestartSec=5
 
@@ -133,7 +133,7 @@ Type=simple
 User=youruser
 WorkingDirectory=/opt/scipionweb/ScipionAPI-1.0.0
 Environment=SCIPION_HOME=/opt/scipionweb/scipion_home
-ExecStart=/home/youruser/miniconda3/envs/scipion4Web/bin/celery -A app.workers.task_queue worker --loglevel=info
+ExecStart=/home/youruser/miniforge3/envs/scipion4Web/bin/celery -A app.workers.task_queue worker --loglevel=info
 Restart=always
 RestartSec=5
 

@@ -27,7 +27,7 @@ Conda environment → scipion4Web
 If not detected, manually point to:
 
 ```
-~/miniconda3/envs/scipion4Web/bin/python
+~/miniforge3/envs/scipion4Web/bin/python
 ```
 
 ---

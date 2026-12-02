@@ -96,7 +96,7 @@ One **main node** runs the web, the database and the job queue. **Compute nodes*
 ## What you need in every setup
 
 - Linux, with `sudo` for the person installing
-- Conda (Miniconda is enough)
+- Conda (Miniforge recommended; the installer can install it)
 - PostgreSQL and Valkey on the machine that runs the web (the main node)
 
 `./install.sh --check-only` checks all of it and tells you exactly what to install. ➡️ [Prerequisites](prerequisites.md)
