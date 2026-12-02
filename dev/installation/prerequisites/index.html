@@ -662,9 +662,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#install-miniconda" class="md-nav__link">
+  <a href="#install-miniforge" class="md-nav__link">
     <span class="md-ellipsis">
-      Install Miniconda
+      Install Miniforge
     </span>
   </a>
   
@@ -2961,9 +2961,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#install-miniconda" class="md-nav__link">
+  <a href="#install-miniforge" class="md-nav__link">
     <span class="md-ellipsis">
-      Install Miniconda
+      Install Miniforge
     </span>
   </a>
   
@@ -3154,7 +3154,7 @@
 <p>A normal ScipionWeb deployment requires:</p>
 <ul>
 <li><strong>Linux</strong></li>
-<li><strong>Conda</strong> (Miniconda or Anaconda)</li>
+<li><strong>Conda</strong>: Miniforge recommended (the guided installer can install it for you)</li>
 <li><strong>PostgreSQL</strong></li>
 <li><strong>Valkey</strong></li>
 <li><strong>sudo privileges</strong> for the common local PostgreSQL bootstrap path</li>
@@ -3188,13 +3188,21 @@
 <pre><code class="language-bash">conda --version
 </code></pre>
 <p>If that prints a version number, continue to PostgreSQL.</p>
-<h3 id="install-miniconda">Install Miniconda<a class="headerlink" href="#install-miniconda" title="Permanent link">&para;</a></h3>
-<pre><code class="language-bash">mkdir -p ~/Downloads
-cd ~/Downloads
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash Miniconda3-latest-Linux-x86_64.sh
+<h3 id="install-miniforge">Install Miniforge<a class="headerlink" href="#install-miniforge" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/conda-forge/miniforge">Miniforge</a> is conda with the community <code>conda-forge</code> channel only.
+It needs no acceptance of Anaconda's terms of service, whose default channels are not free for larger
+organisations. ScipionWeb and its plugins work the same with it.</p>
+<p>The easiest way: let the guided installer do it. When it finds no conda it offers to install Miniforge beside
+the installation (for example <code>/data/scipionweb/miniforge3</code> for <code>--install-dir /data/scipionweb/scipionweb</code>):</p>
+<pre><code class="language-bash">./install.sh --install-dir /data/scipionweb/scipionweb --install-miniforge
 </code></pre>
-<p>Follow the installer prompts, then restart your terminal or run:</p>
+<p><code>--install-miniforge</code> installs it without asking (needed with <code>--non-interactive</code>), <code>--conda-dir PATH</code>
+chooses another place, and <code>--no-install-miniforge</code> never installs it.</p>
+<p>To install it yourself:</p>
+<pre><code class="language-bash">curl -fsSL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+bash Miniforge3.sh -b -p &quot;$HOME/miniforge3&quot;
+</code></pre>
+<p>Then restart your terminal or run:</p>
 <pre><code class="language-bash">conda init bash
 exec bash
 </code></pre>
@@ -3202,11 +3210,12 @@ exec bash
 <pre><code class="language-bash">conda --version
 </code></pre>
 <h3 id="if-conda-is-not-on-path">If <code>conda</code> is not on PATH<a class="headerlink" href="#if-conda-is-not-on-path" title="Permanent link">&para;</a></h3>
-<p>For a standard Miniconda location:</p>
-<pre><code class="language-bash">export PATH=&quot;$HOME/miniconda3/bin:$PATH&quot;
+<p>For a standard Miniforge location:</p>
+<pre><code class="language-bash">export PATH=&quot;$HOME/miniforge3/bin:$PATH&quot;
 conda --version
 </code></pre>
-<p>For Anaconda, adjust the path accordingly.</p>
+<p>For Miniconda or Anaconda, adjust the path accordingly. Once ScipionWeb is installed, <code>scipionapi</code> finds its
+own conda even if conda is not on your <code>PATH</code>: the installer keeps it in the installation's settings.</p>
 <p>The guided installer also accepts an explicit Conda executable:</p>
 <pre><code class="language-bash">export SCIPIONAPI_CONDA_EXE=/absolute/path/to/conda
 </code></pre>
@@ -3329,7 +3338,7 @@ sudo -u postgres psql -d postgres -c &quot;SELECT 1;&quot;
 <h2 id="common-prerequisite-failures">Common prerequisite failures<a class="headerlink" href="#common-prerequisite-failures" title="Permanent link">&para;</a></h2>
 <h3 id="conda-not-found">Conda not found<a class="headerlink" href="#conda-not-found" title="Permanent link">&para;</a></h3>
 <p>Try the actual Conda path or set <code>SCIPIONAPI_CONDA_EXE</code>:</p>
-<pre><code class="language-bash">export SCIPIONAPI_CONDA_EXE=&quot;$HOME/miniconda3/bin/conda&quot;
+<pre><code class="language-bash">export SCIPIONAPI_CONDA_EXE=&quot;$HOME/miniforge3/bin/conda&quot;
 ./install.sh --check-only
 </code></pre>
 <h3 id="postgresql-is-not-running">PostgreSQL is not running<a class="headerlink" href="#postgresql-is-not-running" title="Permanent link">&para;</a></h3>

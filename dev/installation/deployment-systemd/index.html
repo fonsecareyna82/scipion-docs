@@ -3259,7 +3259,7 @@
 <pre><code class="language-text">/opt/scipionweb/scipion_home
 </code></pre>
 <h3 id="example-conda-environment">Example Conda environment<a class="headerlink" href="#example-conda-environment" title="Permanent link">&para;</a></h3>
-<pre><code class="language-text">/home/youruser/miniconda3/envs/scipion4Web
+<pre><code class="language-text">/home/youruser/miniforge3/envs/scipion4Web
 </code></pre>
 <div class="admonition tip">
 <p class="admonition-title">Use absolute paths only</p>
@@ -3281,7 +3281,7 @@ Type=simple
 User=youruser
 WorkingDirectory=/opt/scipionweb/ScipionAPI-1.0.0
 Environment=SCIPION_HOME=/opt/scipionweb/scipion_home
-ExecStart=/home/youruser/miniconda3/envs/scipion4Web/bin/uvicorn app.backend.main:app --host 0.0.0.0 --port 8080
+ExecStart=/home/youruser/miniforge3/envs/scipion4Web/bin/uvicorn app.backend.main:app --host 0.0.0.0 --port 8080
 Restart=always
 RestartSec=5
 
@@ -3308,7 +3308,7 @@ Type=simple
 User=youruser
 WorkingDirectory=/opt/scipionweb/ScipionAPI-1.0.0
 Environment=SCIPION_HOME=/opt/scipionweb/scipion_home
-ExecStart=/home/youruser/miniconda3/envs/scipion4Web/bin/celery -A app.workers.task_queue worker --loglevel=info
+ExecStart=/home/youruser/miniforge3/envs/scipion4Web/bin/celery -A app.workers.task_queue worker --loglevel=info
 Restart=always
 RestartSec=5
 
