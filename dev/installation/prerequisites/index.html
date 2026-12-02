@@ -662,9 +662,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#install-miniforge" class="md-nav__link">
+  <a href="#conda-scipionwebs-own-miniforge" class="md-nav__link">
     <span class="md-ellipsis">
-      Install Miniforge
+      Conda: ScipionWeb's own Miniforge
     </span>
   </a>
   
@@ -2961,9 +2961,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#install-miniforge" class="md-nav__link">
+  <a href="#conda-scipionwebs-own-miniforge" class="md-nav__link">
     <span class="md-ellipsis">
-      Install Miniforge
+      Conda: ScipionWeb's own Miniforge
     </span>
   </a>
   
@@ -3188,17 +3188,25 @@
 <pre><code class="language-bash">conda --version
 </code></pre>
 <p>If that prints a version number, continue to PostgreSQL.</p>
-<h3 id="install-miniforge">Install Miniforge<a class="headerlink" href="#install-miniforge" title="Permanent link">&para;</a></h3>
+<h3 id="conda-scipionwebs-own-miniforge">Conda: ScipionWeb's own Miniforge<a class="headerlink" href="#conda-scipionwebs-own-miniforge" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/conda-forge/miniforge">Miniforge</a> is conda with the community <code>conda-forge</code> channel only.
 It needs no acceptance of Anaconda's terms of service, whose default channels are not free for larger
-organisations. ScipionWeb and its plugins work the same with it.</p>
-<p>The easiest way: let the guided installer do it. When it finds no conda it offers to install Miniforge beside
-the installation (for example <code>/data/scipionweb/miniforge3</code> for <code>--install-dir /data/scipionweb/scipionweb</code>):</p>
-<pre><code class="language-bash">./install.sh --install-dir /data/scipionweb/scipionweb --install-miniforge
+organisations.</p>
+<p><strong>The guided installer always installs ScipionWeb's own Miniforge</strong>, beside the installation and named after
+it (for example <code>/data/scipionweb/scipionweb-miniforge3</code> for <code>--install-dir /data/scipionweb/scipionweb</code>),
+<strong>even if the machine already has another conda</strong>. The plugins create conda environments with fixed names
+(<code>relion-5.0</code>, <code>cryolo-1.9.9</code>, <code>xmipp_DLTK_v1.0</code>...): in a conda shared with a classic Scipion, installing or
+uninstalling them from ScipionWeb would replace or remove that Scipion's environments. With its own Miniforge,
+nothing is shared. If it is already there (reinstalling), it is reused.</p>
+<pre><code class="language-bash">./install.sh --install-dir /data/scipionweb/scipionweb
 </code></pre>
-<p><code>--install-miniforge</code> installs it without asking (needed with <code>--non-interactive</code>), <code>--conda-dir PATH</code>
-chooses another place, and <code>--no-install-miniforge</code> never installs it.</p>
-<p>To install it yourself:</p>
+<ul>
+<li><code>--conda-dir PATH</code> puts ScipionWeb's Miniforge somewhere else.</li>
+<li><code>--conda-exe PATH</code> (or <code>SCIPIONAPI_CONDA_EXE</code>) uses another conda <strong>on purpose</strong>, sharing it.</li>
+<li><code>--no-install-miniforge</code> never installs it; a conda must then be given with <code>--conda-exe</code>.</li>
+</ul>
+<p>So you do not need to install conda yourself. To install a Miniforge by hand anyway (then give it to the
+installer with <code>--conda-exe</code>):</p>
 <pre><code class="language-bash">curl -fsSL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
 bash Miniforge3.sh -b -p &quot;$HOME/miniforge3&quot;
 </code></pre>
